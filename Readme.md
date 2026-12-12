@@ -45,4 +45,4 @@ python3 -m unittest discover -s tests -v
 
 The CI workflow runs the same unit-test command on pull requests and pushes to
 `main`. The Claude review is advisory; it does not approve, merge, edit, or
-deploy changes.
+deploy changes. 
