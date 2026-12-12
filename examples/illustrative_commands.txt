@@ -1,0 +1,26 @@
+# Illustrative GitHub commands for lesson 38.
+# This recording does not add a real commit or run git push.
+# Students can reproduce these in a disposable repository they administer.
+
+# Do not run the official "Claude -p" command in this lesson.
+
+# After creating an empty disposable repository on GitHub:
+git init
+git add .
+git commit -m "Add order service workflow"
+git branch -M main
+git remote add origin <YOUR_DISPOSABLE_REPO_URL>
+git push -u origin main
+
+# Regression branch (local commands are used in the recording):
+git checkout -b lesson38-regression
+# edit src/customer_update.py, then
+git add src/customer_update.py
+git commit -m "Demonstrate unverified delivery promise"
+git push -u origin lesson38-regression
+# open a pull request to main in the GitHub interface
+
+# After the local fix:
+git add src/customer_update.py
+git commit -m "Avoid unverified delivery promise"
+git push

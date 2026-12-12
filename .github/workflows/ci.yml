@@ -1,0 +1,39 @@
+name: Order Service CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  
+jobs:
+  unit_tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run Unit Tests
+        run: python -m unittest discover -s tests -v
+
+  release-readiness:
+    name: Release Readiness
+    needs: unit_tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record a validated revision (no deployment)
+        run: |
+          echo "Validated revision: ${{ github.sha }}"
+          echo "This demo does not deploy to production"
