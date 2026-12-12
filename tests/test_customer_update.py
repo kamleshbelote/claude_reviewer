@@ -58,6 +58,10 @@ class TestCustomerUpdate(unittest.TestCase):
         self.assertIsNone(get_verified_estimated_delivery("ORD-1068"))
         self.assertIsNone(format_customer_update("ORD-1068"))
 
+    def test_shipped_order_format_customer_update_includes_estimate(self):
+        result = format_customer_update("ORD-1042")
+        self.assertIn("Estimated delivery: December 3, 2026", result)
+
 
 if __name__ == "__main__":
     unittest.main()
