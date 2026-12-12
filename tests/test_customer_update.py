@@ -62,5 +62,6 @@ class TestCustomerUpdate(unittest.TestCase):
         result = format_customer_update("ORD-1042")
         self.assertIn("Estimated delivery: December 3, 2026", result)
 
+
 if __name__ == "__main__":
     unittest.main()
