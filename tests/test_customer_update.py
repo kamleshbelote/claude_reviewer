@@ -44,8 +44,8 @@ class TestCustomerUpdate(unittest.TestCase):
         self.assertIsNone(format_customer_update("ORD-9999"))
 
     def test_delivered_order_keeps_public_fields(self):
-        result = get_order_status("ORD-1068")
-        self.assertEqual(result["order_id"], "ORD-1068")
+        result = get_order_status("ORD-1065")
+        self.assertEqual(result["order_id"], "ORD-1065")
         self.assertEqual(result["status"], "delivered")
         self.assertEqual(
             result["customer_visible_message"],
@@ -55,8 +55,8 @@ class TestCustomerUpdate(unittest.TestCase):
             set(result),
             {"order_id", "status", "customer_visible_message"},
         )
-        self.assertIsNone(get_verified_estimated_delivery("ORD-1068"))
-        self.assertIsNone(format_customer_update("ORD-1068"))
+        self.assertIsNone(get_verified_estimated_delivery("ORD-1065"))
+        self.assertIsNone(format_customer_update("ORD-1065"))
 
     def test_shipped_order_format_customer_update_includes_estimate(self):
         result = format_customer_update("ORD-1042")
