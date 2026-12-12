@@ -62,6 +62,9 @@ class TestCustomerUpdate(unittest.TestCase):
         result = format_customer_update("ORD-1042")
         self.assertIn("Estimated delivery: December 3, 2026", result)
 
+    def test_order_without_verified_estimate_format_customer_update_returns_message(self):
+        result = format_customer_update("ORD-1051")
+        self.assertEqual(result, get_order_status("ORD-1051")["customer_visible_message"])
 
 if __name__ == "__main__":
     unittest.main()
